@@ -242,8 +242,37 @@ def handle_dm(event, say):
             logger.exception(f"Exception in handle_direct_msg: {e}")
 
 
+def validate_input_fields(data):
+    errors = {}
+    full_name = data.get(Blocks.BLOCK_ID_CONTACT_INFO_FULL_NAME, {})\
+        .get(Blocks.BLOCK_ID_CONTACT_INFO_FULL_NAME, {}).get("value", "")
+    email = data.get(Blocks.BLOCK_ID_CONTACT_INFO_EMAIL, {})\
+        .get(Blocks.BLOCK_ID_CONTACT_INFO_EMAIL, {}).get("value", "")
+
+    def is_two_or_more_words_with_one_space(s):
+        parts = s.strip().split(' ')
+        return len(parts) >= 2 and all(parts)
+    
+    if not is_two_or_more_words_with_one_space(full_name):
+        errors[Blocks.BLOCK_ID_CONTACT_INFO_FULL_NAME] = "Full name is required (example: Jon Doe)."
+    if not email or "@" not in email:
+        errors[Blocks.BLOCK_ID_CONTACT_INFO_EMAIL] = "Invalid email address."
+
+    return errors
+
 @app.view(Shortcuts.OPEN_AZURE_SUPPORT_TICKET)
 def handle_view_submission(ack, body, client, logger):
+    submitted_data = body["view"]["state"]["values"]
+    private_metadata = get_private_metadata(body)
+    logger.debug(f'Submitted data: {submitted_data}')
+    logger.debug(f'Private metadata: {private_metadata}')
+
+    validation_result = validate_input_fields(submitted_data)
+    if validation_result:
+        ack({"response_action": "errors", "errors": validation_result})
+        return
+    
+    data = map_submitted_data_to_flat_dict(submitted_data)
     ack({
         "response_action": "update",
         "view": {
@@ -254,12 +283,6 @@ def handle_view_submission(ack, body, client, logger):
         }
     })
 
-    submitted_data = body["view"]["state"]["values"]
-    private_metadata = get_private_metadata(body)
-    logger.debug(f'Submitted data: {submitted_data}')
-    logger.debug(f'Private metadata: {private_metadata}')
-
-    data = map_submitted_data_to_flat_dict(submitted_data)
     SupportTicketSubmissionHandler(
         data, private_metadata, azure_support, client, executor
     ).handle()
