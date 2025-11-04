@@ -1,7 +1,9 @@
 import json
 import time
-from functools import wraps
 import logging
+
+from functools import wraps
+
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +28,7 @@ class Blocks:
     SUBJECT = 'subject'
     PROBLEM_DETAILS = 'problem_details'
     AZURE_RESOURCE_INFORMATION = 'section_azure_resource_information'
+    AZURE_TENANT = 'select_azure_tenant'
     AZURE_SUBSCRIPTION = 'select_azure_subscription'
     AZURE_SERVICE = 'select_azure_service'
     AZURE_SERVICE_PROBLEM_CLASSIFICATIONS = 'select_azure_service_problem_classifications'
@@ -44,6 +47,7 @@ class Blocks:
     BLOCK_ID_CONTACT_INFO_EMAIL = 'section_contact_information_email'
     BLOCK_ID_CONTACT_INFO_ADDITIONAL_EMAILS = 'section_contact_information_additional_emails'
 
+    AZURE_TENANT_TEXT = 'select_azure_tenant_text'
     AZURE_SUBSCRIPTION_TEXT = 'select_azure_subscription_text'
     AZURE_SERVICE_TEXT = 'select_azure_service_text'
     AZURE_SERVICE_PROBLEM_CLASSIFICATIONS_TEXT = 'select_azure_service_problem_classifications_text'

@@ -5,18 +5,19 @@ import time
 import re
 import urllib.parse
 import logging
-import threading
 
 from cachetools import cached, TTLCache
 from collections import OrderedDict
 from azure.identity import ChainedTokenCredential
 from azure.mgmt.support import MicrosoftSupport
 from azure.mgmt.resource import ResourceManagementClient
-from azure.mgmt.resource import SubscriptionClient
 from concurrent.futures import ThreadPoolExecutor
 from azure.mgmt.support.models import (
     SupportTicketDetails, ContactProfile, TechnicalTicketDetails
 )
+from urllib.parse import urlencode
+from multitenancy_manager import AzureMultiTenancyManager
+from subscription_manager import SubscriptionManager
 
 
 # Configure logging
@@ -32,14 +33,12 @@ class AzureSupportHelper:
     SERVICE_ARN_TEMPLATE = '/providers/Microsoft.Support/services/{sid}'
     PROBLEM_CLASSIFICATIONS_ARN_TEMPLATE = '/providers/Microsoft.Support/services/{sid}/problemClassifications/{pcid}'
 
-    def __init__(self, credentials: ChainedTokenCredential):
-        self.credentials = credentials
-        self.subscription_client = SubscriptionClient(credentials)
+    def __init__(self, application_credentials: ChainedTokenCredential):
+        self.home_credential = application_credentials
         self.dataset = self._load_dataset_services_mapped(dataset_services_mapped_path)
-        self.sub_list = []
         self.hash_cache = OrderedDict()
-
-        threading.Thread(target=self._preload_get_subscription_list, daemon=True).start()
+        self.multi_tenant_manager = AzureMultiTenancyManager(self.home_credential)
+        self.subscription_manager = SubscriptionManager(self.multi_tenant_manager)
 
     def _load_dataset_services_mapped(self, filepath):
         with open(filepath, "r") as f:
@@ -67,38 +66,41 @@ class AzureSupportHelper:
 
         return hash
 
-    @staticmethod
+    # @staticmethod
     @cached(cache=TTLCache(maxsize=1024, ttl=60 * 60 * 24))
-    def get_problem_classifications_list(credentials, subscription_id, support_service_id):
+    def get_problem_classifications_list(self, tenant_id, subscription_id, support_service_id):
+        credentials = self.multi_tenant_manager.get_credential_for_tenant(tenant_id)
+
         return list(
             MicrosoftSupport(credentials, subscription_id)
             .problem_classifications
             .list(support_service_id)
         )
 
-    @staticmethod
+    # @staticmethod
     @cached(cache=TTLCache(maxsize=1024, ttl=60 * 60 * 24))
-    def get_problem_classification(credentials, subscription_id, service_id, problem_classification_id):
-        ms = MicrosoftSupport(credentials, subscription_id)
-        return ms.problem_classifications.get(
-            service_id, problem_classification_id)
+    def get_problem_classification(self, tenant_id, subscription_id, service_id, problem_classification_id):
+        credentials = self.multi_tenant_manager.get_credential_for_tenant(tenant_id)
 
-    def get_problem_classification_details(self, subscription_id, support_service_id, problem_classification_id):
+        ms = MicrosoftSupport(credentials, subscription_id)
+        return ms.problem_classifications.get(service_id, problem_classification_id)
+
+    def get_problem_classification_details(self, tenant_id, subscription_id, support_service_id, problem_classification_id):
         # Try to find in cached list first
-        for pc in self.get_problem_classifications_list(self.credentials, subscription_id, support_service_id):
+        for pc in self.get_problem_classifications_list(tenant_id, subscription_id, support_service_id):
             if pc.id.split('/')[-1] == problem_classification_id:
                 return {'id': pc.id, 'display_name': pc.display_name}
 
         # If not found, use cached .get()
         pc = self.get_problem_classification(
-            self.credentials, subscription_id, support_service_id, problem_classification_id)
+            tenant_id, subscription_id, support_service_id, problem_classification_id)
         return {
             'id': pc.id,
             'display_name': pc.display_name
         }
 
-    def slack_get_support_services_filter_by_prefix(self, prefix):
-        prefix_lower = prefix.lower()
+    def slack_get_support_services_filter_by_prefix(self, prefix, limit_total_matched_items=100):
+        prefix_lower = prefix.strip().lower()
         filtered = {}
 
         for group, services in self.dataset.items():
@@ -111,29 +113,21 @@ class AzureSupportHelper:
                 if matched_services:
                     filtered[group] = matched_services
 
+            if len(filtered) >= limit_total_matched_items:
+                return filtered
+
         return filtered
 
-    def _preload_get_subscription_list(self):
-        while True:
-            sub_list = self.subscription_client.subscriptions.list()
-            subs = []
-            for group in list(sub_list):
-                subs.append({
-                    'id': group.subscription_id,
-                    'display_name': group.display_name
-                })
+    def get_tenant_list(self):
+        return self.multi_tenant_manager.tenant_details
 
-            self.sub_list = subs
-            logger.info('preloading subscriptions completed')
+    def get_subscription_list(self, tenant_id):
+        return self.subscription_manager.get_subscriptions_for_tenant(tenant_id)
 
-            time.sleep(60 * 60)
-
-    def get_subscription_list(self):
-        return self.sub_list
-
-    @staticmethod
+    # @staticmethod
     @cached(cache=TTLCache(maxsize=1024, ttl=60 * 60))
-    def get_sub_resources_by_resource_type_concurrent(credentials, subscription_id, resource_type_list: tuple):
+    def get_sub_resources_by_resource_type_concurrent(self, tenant_id, subscription_id, resource_type_list: tuple):
+        credentials = self.multi_tenant_manager.get_credential_for_tenant(tenant_id)
 
         def fetch_resources(resource_type):
             logger.info(f'resource_typeresource_type: {resource_type}')
@@ -151,7 +145,6 @@ class AzureSupportHelper:
                 rt = future_to_type[future]
                 try:
                     resources = future.result()
-                    logger.info(f'resourcesresources: {resources}')
                     results.extend(resources)
                 except Exception as exc:
                     logger.info(f"Resource type {rt} generated an exception: {exc}")
@@ -169,7 +162,6 @@ class AzureSupportHelper:
                 # If resourceGroups not found or malformed id, skip
                 continue
 
-        logger.info(f'grouped: {grouped}')
         return grouped
 
     def get_resource_types_by_service_id(self, service_id):
@@ -189,6 +181,7 @@ class AzureSupportHelper:
         return f"https://portal.azure.com/#view/Microsoft_Azure_Support/SupportRequestDetails.ReactView/id/{encoded_id}/portalJourney~/true"
 
     def submit_support_ticket(self, data):
+        tenant_id = data['select_azure_tenant']
         subscription_id = data['select_azure_subscription']
 
         service_id = data['select_azure_service']
@@ -244,15 +237,20 @@ class AzureSupportHelper:
         )
 
         try:
-            support_client = MicrosoftSupport(self.credentials, subscription_id)
+            credentials = self.multi_tenant_manager.get_credential_for_tenant(tenant_id)
+            support_client = MicrosoftSupport(credentials, subscription_id)
             ticket_name = f"s{service_id}_{int(time.time())}"
             logger.info(f"Creating support ticket: {ticket_name} ...")
             support_ticket = support_client.support_tickets.begin_create(
                 support_ticket_name=ticket_name,
                 create_support_ticket_parameters=ticket_details
             )
-            logger.info("Support ticket created successfully!")
+            logger.info("Submitting support ticket..!")
+
+            start = time.time()
             result = support_ticket.result()
+            elapsed = time.time() - start
+            logger.info(f"Support ticket created successfully! Processing time took {elapsed:.2f}s")
             logger.info(f"Ticket ID: {result.id}")
             logger.info(f"Ticket Title: {result.title}")
             logger.info(f"Ticket Status: {result.status}")
@@ -269,7 +267,7 @@ class AzureSupportHelper:
             logger.info(f"Failed to create support ticket: {str(e)}")
             return {'success': False}
 
-    def get_resource_id_by_resource_hash(self, subscription_id, azure_service_id, resource_hash):
+    def get_resource_id_by_resource_hash(self, tenant_id, subscription_id, azure_service_id, resource_hash):
         # Optimize for second API call for same resource. LRU: move to end if accessed
         if resource_hash in self.hash_cache:
             self.hash_cache.move_to_end(resource_hash)
@@ -277,8 +275,11 @@ class AzureSupportHelper:
 
         resource_types = self.get_resource_types_by_service_id(azure_service_id)
         logger.info(resource_types)
+
+        credentials = self.multi_tenant_manager.get_credential_for_tenant(tenant_id)
         resources = self.get_sub_resources_by_resource_type_concurrent(
-            self.credentials, subscription_id, tuple(resource_types))
+            credentials, subscription_id, tuple(resource_types)
+        )
 
         logger.info(f'resources: {resources}')
 

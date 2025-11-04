@@ -1,11 +1,10 @@
 import logging
 
 from cachetools import cached, TTLCache
-from azure.identity import ChainedTokenCredential
 from azure_support import AzureSupportHelper
 from slack_sdk import WebClient
 from concurrent.futures import ThreadPoolExecutor
-from helpers import Blocks
+from helpers import Blocks, timeit
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -13,12 +12,32 @@ logger = logging.getLogger(__name__)
 
 class OptionsHandler:
 
-    def __init__(self, credentials: ChainedTokenCredential, azure_support: AzureSupportHelper):
-        self.credentials = credentials
+    def __init__(self, azure_support: AzureSupportHelper):
         self.azure_support = azure_support
 
-    def get_select_azure_sub(self, user_input):
-        input_list = self.azure_support.get_subscription_list()
+    @timeit
+    def filter_by_prefix(self, prefix, data, search_attribute, limit_total_matched_items=100):
+        """limit_total_matched_items: Slack allows only up to total of 100 items for external sources."""
+
+        prefix_lower = prefix.strip().lower()
+        filtered = []
+
+        for d in data:
+            if d[search_attribute].lower().startswith(prefix_lower):
+                filtered.append(d)
+
+                if len(filtered) >= limit_total_matched_items:
+                    return filtered
+
+        return filtered
+
+    @timeit
+    def get_select_azure_tenant(self, user_input, private_metadata):
+        input_list = self.azure_support.get_tenant_list()
+
+        input_list = self.filter_by_prefix(user_input, input_list, 'display_name')
+        for i in input_list:
+            print(i)
         options = []
         for il in input_list:
             options.append(
@@ -26,6 +45,20 @@ class OptionsHandler:
             )
         return options
 
+    @timeit
+    def get_select_azure_sub(self, user_input, private_metadata):
+        tenant_id = private_metadata['select_azure_tenant']
+        input_list = self.azure_support.get_subscription_list(tenant_id)
+
+        input_list = self.filter_by_prefix(user_input, input_list, 'display_name')
+        options = []
+        for il in input_list:
+            options.append(
+                {"text": {"type": "plain_text", "text": il['display_name']}, "value": il['id']}
+            )
+        return options
+
+    @timeit
     def get_select_azure_service(self, user_input, private_metadata):
         data_option_groups = self.azure_support.slack_get_support_services_filter_by_prefix(user_input)
         option_groups = []
@@ -44,21 +77,24 @@ class OptionsHandler:
             })
         return option_groups
 
+    @timeit
     @cached(cache=TTLCache(maxsize=1024, ttl=60 * 60))
-    def get_select_azure_subscription_resources(self, subscription_id, select_azure_service_id):
+    def get_select_azure_subscription_resources(self, tenant_id, subscription_id, select_azure_service_id):
         resource_types = self.azure_support.get_resource_types_by_service_id(select_azure_service_id)
         logger.debug(f'Resource types for service {select_azure_service_id}: {resource_types}')
         data_option_groups = self.azure_support.get_sub_resources_by_resource_type_concurrent(
-            self.credentials, subscription_id, tuple(resource_types)
+            tenant_id, subscription_id, tuple(resource_types)
         )
 
         return data_option_groups
 
-    def get_select_azure_subscription_resources_mapped(self, private_metadata):
+    @timeit
+    def get_select_azure_subscription_resources_mapped(self, user_input, private_metadata):
+        tenant_id = private_metadata['select_azure_tenant']
         subscription_id = private_metadata['select_azure_subscription']
         select_azure_service_id = private_metadata['select_azure_service']
 
-        data_option_groups = self.get_select_azure_subscription_resources(subscription_id, select_azure_service_id)
+        data_option_groups = self.get_select_azure_subscription_resources(tenant_id, subscription_id, select_azure_service_id)
         logger.debug('Fetched sub-resources for Azure subscription')
         option_groups = []
         for dog in data_option_groups:
@@ -86,9 +122,11 @@ class OptionsHandler:
         logger.debug(f'Option groups for resources: {option_groups}')
         return option_groups
 
-    def get_problem_classifications_options(self, subscription_id, support_service_id):
+    @timeit
+    @cached(cache=TTLCache(maxsize=1024, ttl=60 * 60 * 1))  # Every hour
+    def get_problem_classifications_options(self, tenant_id, subscription_id, support_service_id):
         problem_classifications = self.azure_support.get_problem_classifications_list(
-            self.credentials, subscription_id, support_service_id)
+            tenant_id, subscription_id, support_service_id)
 
         option_groups = {}
         options = []
@@ -113,10 +151,12 @@ class OptionsHandler:
 
         return {"type": "options", "values": options}
 
+    @timeit
     def get_select_azure_service_problem_classifications(self, private_metadata):
-        subscription_id = private_metadata['select_azure_subscription']
-        select_azure_service_id = private_metadata['select_azure_service']
-        input_data = self.get_problem_classifications_options(subscription_id, select_azure_service_id)
+        tenant_id = private_metadata[Blocks.AZURE_TENANT]
+        subscription_id = private_metadata[Blocks.AZURE_SUBSCRIPTION]
+        select_azure_service_id = private_metadata[Blocks.AZURE_SERVICE]
+        input_data = self.get_problem_classifications_options(tenant_id, subscription_id, select_azure_service_id)
         option_type = input_data['type']
         input_list = input_data['values']
         response = None
@@ -162,17 +202,19 @@ class SupportTicketSubmissionHandler:
         self.client = client
         self.executor = executor
 
+    @timeit
     def handle(self):
         logger.debug(f'Flat data for support: {self.data}')
         logger.debug(f'Private metadata: {self.private_metadata}')
 
         # Prepare resource_id
         try:
+            tenant_id = self.data[Blocks.AZURE_TENANT]
             subscription_id = self.data[Blocks.AZURE_SUBSCRIPTION]
             azure_service_id = self.data[Blocks.AZURE_SERVICE]
             resource_hash = self.data[Blocks.AZURE_RESOURCE]
             self.data['resource_id'] = self.azure_support.get_resource_id_by_resource_hash(
-                subscription_id, azure_service_id, resource_hash
+                tenant_id, subscription_id, azure_service_id, resource_hash
             )
         except Exception as e:
             logger.exception(f"Failed to get resource_id: {e}")
@@ -227,6 +269,7 @@ class SupportTicketSubmissionHandler:
         msg_data = (
             "Subject: {subject}\n"
             "Problem details: {problem_details}\n\n"
+            "Tenant: {tenant_text} ({tenant})\n"
             "Subscription: {subscription_text} ({subscription})\n"
             "Azure service: {service_text}\n"
             "Azure Service Problem Type: {problem_type_text}\n"
@@ -235,6 +278,8 @@ class SupportTicketSubmissionHandler:
         ).format(
             subject=self.data.get(Blocks.SUBJECT, ''),
             problem_details=self.data.get(Blocks.PROBLEM_DETAILS, ''),
+            tenant_text=self.data.get(Blocks.AZURE_TENANT_TEXT, ''),
+            tenant=self.data.get(Blocks.AZURE_TENANT, ''),
             subscription_text=self.data.get(Blocks.AZURE_SUBSCRIPTION_TEXT, ''),
             subscription=self.data.get(Blocks.AZURE_SUBSCRIPTION, ''),
             service_text=self.data.get(Blocks.AZURE_SERVICE_TEXT, ''),
@@ -262,6 +307,7 @@ class SupportTicketSubmissionHandler:
         slack_data['blocks'] = blocks
         self._handle_slack_post_msg('thread', slack_data)
 
+    @timeit
     def _handle_slack_post_msg(self, msg_type, slack_data):
         try:
             if msg_type == 'channel':
