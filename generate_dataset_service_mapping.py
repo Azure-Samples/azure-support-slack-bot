@@ -45,7 +45,3 @@ def map_dataset_services(filepath):
 
 
 dataset_services_mapped = map_dataset_services(dataset_services_file_path)
-
-# for i in sorted_grouped:
-#     if i == 'Storage':
-#         print(sorted_grouped[i])

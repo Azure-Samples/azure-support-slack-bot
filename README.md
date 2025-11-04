@@ -33,8 +33,9 @@ Many teams use Slack as their primary collaboration platform. Managing Azure sup
 ## Features
 
 - Open Azure support tickets directly from Slack
+- Multi-tenancy: open support tickets across Azure tenants ([learn more](README_MULTITENANCY.md))
+  - Use [Azure Multi-Tenant Service Principal Helper](https://github.com/msartem/azure-multitenant-service-principal) to simplify onboarding across multiple tenants
 - Track and manage ticket status within Slack *(planned)*
-- Supports both direct messages and channels *(planned)*
 - Infrastructure code to deploy to Azure *(planned)*
 
 ---

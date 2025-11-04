@@ -1,0 +1,22 @@
+{
+    "blocks": [
+        {
+            "block_id": "select_azure_tenant",
+            "type": "section",
+            "text": {
+                "type": "mrkdwn",
+                "text": "Azure Tenant"
+            },
+            "accessory": {
+                "type": "external_select",
+                "placeholder": {
+                    "type": "plain_text",
+                    "text": "Azure Tenant",
+                    "emoji": true
+                },
+                "action_id": "select_azure_tenant",
+                "min_query_length": 0
+            }
+        }
+    ]
+}

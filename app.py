@@ -26,7 +26,7 @@ app = App(
 
 azure_credentials = DefaultAzureCredential()
 azure_support = AzureSupportHelper(azure_credentials)
-options_handler = OptionsHandler(azure_credentials, azure_support)
+options_handler = OptionsHandler(azure_support)
 
 BOT_ID = client.auth_test()['user_id']
 executor = ThreadPoolExecutor()
@@ -54,13 +54,14 @@ def get_private_metadata(body) -> dict:
 def update_private_metadata_from_action(body):
     private_metadata = get_private_metadata(body)
     action = body['actions'][0]
-
-    # Needs improvement for more specific case handling, like user selects to
-    # "clear selection"
     try:
         if 'selected_option' in action:
-            private_metadata[action['action_id']
-                             ] = action['selected_option']['value']
+            if action['selected_option'] is not None:
+                private_metadata[action['action_id']] = action['selected_option']['value']
+            else:
+                # User cleared the selection, remove it from private_metadata
+                private_metadata.pop(action['action_id'], None)
+                logger.info(f">>> Cleared selection for {action['action_id']}")
         elif 'value' in action:
             private_metadata[action['action_id']] = action['value']
         elif 'selected_channel' in action:
@@ -84,6 +85,7 @@ def get_init_blocks(user_info=None):
         Blocks.SUBJECT,
         Blocks.PROBLEM_DETAILS,
         Blocks.AZURE_RESOURCE_INFORMATION,
+        Blocks.AZURE_TENANT,
         Blocks.AZURE_SUBSCRIPTION,
         Blocks.AZURE_SERVICE,
         Blocks.AZURE_SERVICE_PROBLEM_CLASSIFICATIONS,
@@ -181,18 +183,58 @@ def open_support_modal(ack, body, client, logger):
 
 def preload_azure_resources(private_metadata):
     required_keys = [
+        Blocks.AZURE_TENANT,
         Blocks.AZURE_SUBSCRIPTION,
         Blocks.AZURE_SERVICE
     ]
     if all(k in private_metadata for k in required_keys):
-        def azure_resource():
+        def loader():
+            tenant_id = private_metadata[Blocks.AZURE_TENANT]
             subscription_id = private_metadata[Blocks.AZURE_SUBSCRIPTION]
             select_azure_service_id = private_metadata[Blocks.AZURE_SERVICE]
-            options_handler.get_select_azure_subscription_resources_raw(
+            logger.info(
+                'Preloading azure resources based on '
+                f'tenant {tenant_id}, subscription {subscription_id}, '
+                f'and service {select_azure_service_id}'
+            )
+            options_handler.get_select_azure_subscription_resources(
+                tenant_id,
+                subscription_id,
+                select_azure_service_id)
+            logger.info('preloading azure resources completed')
+
+        executor.submit(loader)
+
+
+def preload_problem_classifications_options(private_metadata):
+    required_keys = [
+        Blocks.AZURE_TENANT,
+        Blocks.AZURE_SUBSCRIPTION,
+        Blocks.AZURE_SERVICE
+    ]
+    if all(k in private_metadata for k in required_keys):
+        def loader():
+            tenant_id = private_metadata[Blocks.AZURE_TENANT]
+            subscription_id = private_metadata[Blocks.AZURE_SUBSCRIPTION]
+            select_azure_service_id = private_metadata[Blocks.AZURE_SERVICE]
+
+            tenant_id = private_metadata['select_azure_tenant']
+            subscription_id = private_metadata['select_azure_subscription']
+            select_azure_service_id = private_metadata['select_azure_service']
+
+            logger.info(
+                'Preloading azure resources based on '
+                f'tenant {tenant_id}, subscription {subscription_id}, '
+                f'and service {select_azure_service_id}'
+            )
+            options_handler.get_problem_classifications_options(
+                tenant_id,
                 subscription_id,
                 select_azure_service_id)
 
-        executor.submit(azure_resource)
+            logger.info('preloading azure resources completed')
+
+        executor.submit(loader)
 
 
 @app.event("app_mention")
@@ -252,13 +294,14 @@ def validate_input_fields(data):
     def is_two_or_more_words_with_one_space(s):
         parts = s.strip().split(' ')
         return len(parts) >= 2 and all(parts)
-    
+
     if not is_two_or_more_words_with_one_space(full_name):
         errors[Blocks.BLOCK_ID_CONTACT_INFO_FULL_NAME] = "Full name is required (example: Jon Doe)."
     if not email or "@" not in email:
         errors[Blocks.BLOCK_ID_CONTACT_INFO_EMAIL] = "Invalid email address."
 
     return errors
+
 
 @app.view(Shortcuts.OPEN_AZURE_SUPPORT_TICKET)
 def handle_view_submission(ack, body, client, logger):
@@ -271,7 +314,7 @@ def handle_view_submission(ack, body, client, logger):
     if validation_result:
         ack({"response_action": "errors", "errors": validation_result})
         return
-    
+
     data = map_submitted_data_to_flat_dict(submitted_data)
     ack({
         "response_action": "update",
@@ -316,11 +359,17 @@ def handle_select_preferred_contact_method(ack, body, client, logger):
     push_update_view(body, private_metadata)
 
 
+@app.action(Blocks.AZURE_TENANT)
+def handle_select_azure_tenant(ack, body, client, logger):
+    ack()
+    private_metadata = update_private_metadata_from_action(body)
+    push_update_view(body, private_metadata)
+
+
 @app.action(Blocks.AZURE_SUBSCRIPTION)
 def handle_select_azure_subscription(ack, body, client, logger):
     ack()
     private_metadata = update_private_metadata_from_action(body)
-    preload_azure_resources(private_metadata)
     push_update_view(body, private_metadata)
 
 
@@ -329,6 +378,7 @@ def handle_select_azure_service(ack, body, client, logger):
     ack()
     private_metadata = update_private_metadata_from_action(body)
     preload_azure_resources(private_metadata)
+    preload_problem_classifications_options(private_metadata)
     push_update_view(body, private_metadata)
 
 
@@ -357,12 +407,14 @@ def handle_select_azure_service_problem_classifications_full_text(details, body)
 def handle_select_azure_service_problem_classifications(ack, body, client, logger):
     ack()
     private_metadata = update_private_metadata_from_action(body)
+    tenant_id = private_metadata[Blocks.AZURE_TENANT]
     subscription_id = private_metadata[Blocks.AZURE_SUBSCRIPTION]
     select_azure_service_id = private_metadata[Blocks.AZURE_SERVICE]
     select_azure_service_problem_classifications_id = private_metadata[
         Blocks.AZURE_SERVICE_PROBLEM_CLASSIFICATIONS]
 
     details = azure_support.get_problem_classification_details(
+        tenant_id,
         subscription_id,
         select_azure_service_id,
         select_azure_service_problem_classifications_id
@@ -393,10 +445,19 @@ def handle_select_advanced_diagnostic_information(ack, body, client, logger):
     push_update_view(body, private_metadata)
 
 
+@app.options(Blocks.AZURE_TENANT)
+def options_azure_tenant(ack, body):
+    user_input = body.get("value", "")
+    private_metadata = get_private_metadata(body)
+    options = options_handler.get_select_azure_tenant(user_input, private_metadata)
+    ack(options=options)
+
+
 @app.options(Blocks.AZURE_SUBSCRIPTION)
 def options_azure_subscription(ack, body):
     user_input = body.get("value", "")
-    options = options_handler.get_select_azure_sub(user_input)
+    private_metadata = get_private_metadata(body)
+    options = options_handler.get_select_azure_sub(user_input, private_metadata)
     ack(options=options)
 
 
@@ -447,8 +508,9 @@ def options_azure_service_problem_classifications(ack, body):
 
 @app.options(Blocks.AZURE_RESOURCE)
 def options_azure_resource(ack, body):
+    user_input = body.get("value", "")
     private_metadata = get_private_metadata(body)
-    option_groups = options_handler.get_select_azure_subscription_resources_mapped(private_metadata)
+    option_groups = options_handler.get_select_azure_subscription_resources_mapped(user_input, private_metadata)
     ack(option_groups=option_groups)
 
 

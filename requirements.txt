@@ -5,3 +5,4 @@ slack_sdk==3.35.0
 slack_bolt==1.23.0
 python-dotenv==0.21.1
 cachetools==6.1.0
+azure-keyvault-secrets==4.10.0
