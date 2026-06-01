@@ -41,6 +41,7 @@
                 ],
                 "metadata": {
                     "childcriteria": "Kind/Hub;Project",
+                    "familyproductid": "a1799293-1194-133d-4407-156c57152643",
                     "state": "public",
                     "groupIds": "ServiceGroupIntelligenceAnalytics",
                     "legacyId": "18601"
@@ -73,7 +74,7 @@
                     "Microsoft.Kubernetes/connectedClusters"
                 ],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupCompute",
                     "legacyId": "18382"
                 }
@@ -115,6 +116,22 @@
                     "state": "public",
                     "groupIds": "ServiceGroupIntelligenceAnalytics",
                     "legacyId": "16157"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/bbab09e4-7818-f111-8341-70a8a541f1c6",
+            "name": "bbab09e4-7818-f111-8341-70a8a541f1c6",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Anyscale on Azure - Preview - Preview",
+                "resourceTypes": [
+                    "Microsoft.Anyscale.Platform/clouds"
+                ],
+                "metadata": {
+                    "state": "preview",
+                    "groupIds": "ServiceGroupCompute",
+                    "legacyId": "18683"
                 }
             }
         },
@@ -359,6 +376,22 @@
             }
         },
         {
+            "id": "/providers/Microsoft.Support/services/903c399e-0f94-1b12-3ac3-b87a17707398",
+            "name": "903c399e-0f94-1b12-3ac3-b87a17707398",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Artifact Signing",
+                "resourceTypes": [
+                    "Microsoft.CodeSigning/CodeSigningAccounts"
+                ],
+                "metadata": {
+                    "state": "public",
+                    "groupIds": "ServiceGroupDeveloperTools",
+                    "legacyId": "17921"
+                }
+            }
+        },
+        {
             "id": "/providers/Microsoft.Support/services/2fd37acf-7616-eae7-546b-1a78a16d11b5",
             "name": "2fd37acf-7616-eae7-546b-1a78a16d11b5",
             "type": "Microsoft.Support/services",
@@ -429,7 +462,7 @@
                 "displayName": "Avere vFXT",
                 "resourceTypes": [],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupStorage",
                     "legacyId": "16506"
                 }
@@ -479,24 +512,6 @@
             }
         },
         {
-            "id": "/providers/Microsoft.Support/services/31af6335-2e73-ce48-c02e-6b9473b59f7a",
-            "name": "31af6335-2e73-ce48-c02e-6b9473b59f7a",
-            "type": "Microsoft.Support/services",
-            "properties": {
-                "displayName": "Azure AI Foundry",
-                "resourceTypes": [
-                    "Microsoft.CognitiveServices/Accounts"
-                ],
-                "metadata": {
-                    "childcriteria": "kind/AIServices",
-                    "familyproductid": "87112f97-cf14-d714-03cb-28af2e422e31",
-                    "state": "public",
-                    "groupIds": "ServiceGroupIntelligenceAnalytics",
-                    "legacyId": "18267"
-                }
-            }
-        },
-        {
             "id": "/providers/Microsoft.Support/services/c3077712-cf8e-8b19-c023-2be4e0c86c1b",
             "name": "c3077712-cf8e-8b19-c023-2be4e0c86c1b",
             "type": "Microsoft.Support/services",
@@ -504,7 +519,7 @@
                 "displayName": "Azure AI Health Insights",
                 "resourceTypes": [],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupMonitoringManagement",
                     "legacyId": "18340"
                 }
@@ -626,7 +641,7 @@
             "name": "18db7a4a-de20-4ae2-0e5c-5efb0698c42c",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "Azure Arc Firmware Analysis - Preview",
+                "displayName": "Azure Arc Firmware Analysis",
                 "resourceTypes": [],
                 "metadata": {
                     "state": "public",
@@ -640,7 +655,7 @@
             "name": "4454e11c-5aee-eb5b-f5c9-f3cd976a6bd3",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "Azure Arc Gateway - Preview",
+                "displayName": "Azure Arc Gateway",
                 "resourceTypes": [
                     "Microsoft.hybridcompute/machines",
                     "Microsoft.AzureStackHCI/clusters",
@@ -899,18 +914,48 @@
             }
         },
         {
-            "id": "/providers/Microsoft.Support/services/332c304e-d81f-fb73-53fa-32e02c9929b8",
-            "name": "332c304e-d81f-fb73-53fa-32e02c9929b8",
+            "id": "/providers/Microsoft.Support/services/89077980-9234-5466-6e41-2b284c668f8f",
+            "name": "89077980-9234-5466-6e41-2b284c668f8f",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "Azure Cosmos DB for MongoDB (vCore)",
+                "displayName": "Azure Copilot",
+                "resourceTypes": [],
+                "metadata": {
+                    "state": "public",
+                    "groupIds": "ServiceGroupMonitoringManagement",
+                    "legacyId": "18328"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/3463058f-eeb7-f953-c74f-d093bb790e9e",
+            "name": "3463058f-eeb7-f953-c74f-d093bb790e9e",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure Cosmos DB Fleet",
                 "resourceTypes": [
-                    "MICROSOFT.DOCUMENTDB/MONGOCLUSTERS"
+                    "Microsoft.DocumentDB/fleets"
                 ],
                 "metadata": {
                     "state": "public",
                     "groupIds": "ServiceGroupDatabases",
-                    "legacyId": "18050"
+                    "legacyId": "18605"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/99e06c53-70e2-ed2e-3922-b3aee3846c72",
+            "name": "99e06c53-70e2-ed2e-3922-b3aee3846c72",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure Cosmos DB for In-Memory - Preview - Preview",
+                "resourceTypes": [
+                    "MICROSOFT.COSMOSDB"
+                ],
+                "metadata": {
+                    "state": "preview",
+                    "groupIds": "ServiceGroupDatabases",
+                    "legacyId": "18633"
                 }
             }
         },
@@ -942,7 +987,7 @@
                     "MICROSOFT.DBFORMARIADB/SERVERS"
                 ],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupDatabases",
                     "legacyId": "16617"
                 }
@@ -1043,7 +1088,7 @@
                     "MICROSOFT.DBFORPOSTGRESQL/SERVERS"
                 ],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupDatabases",
                     "legacyId": "17067"
                 }
@@ -1148,6 +1193,22 @@
             }
         },
         {
+            "id": "/providers/Microsoft.Support/services/332c304e-d81f-fb73-53fa-32e02c9929b8",
+            "name": "332c304e-d81f-fb73-53fa-32e02c9929b8",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure DocumentDB (with MongoDB compatibility)",
+                "resourceTypes": [
+                    "MICROSOFT.DOCUMENTDB/MONGOCLUSTERS"
+                ],
+                "metadata": {
+                    "state": "public",
+                    "groupIds": "ServiceGroupDatabases",
+                    "legacyId": "18050"
+                }
+            }
+        },
+        {
             "id": "/providers/Microsoft.Support/services/5b807b4a-60ff-3256-faf1-5934bd59b4b9",
             "name": "5b807b4a-60ff-3256-faf1-5934bd59b4b9",
             "type": "Microsoft.Support/services",
@@ -1168,12 +1229,12 @@
             "name": "63ab8421-526f-63b5-7104-9fced5915bcb",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "Azure Edge RAG - Preview",
+                "displayName": "Azure Edge RAG",
                 "resourceTypes": [
                     "Microsoft.KubernetesConfiguration/extensions/edgeragdemo"
                 ],
                 "metadata": {
-                    "state": "preview",
+                    "state": "public",
                     "groupIds": "ServiceGroupAzureStackEdge",
                     "legacyId": "18602"
                 }
@@ -1218,7 +1279,6 @@
             "properties": {
                 "displayName": "Azure Firewall Manager",
                 "resourceTypes": [
-                    "Microsoft.Network/firewallPolicies",
                     "Microsoft.Network/firewallPolicies"
                 ],
                 "metadata": {
@@ -1241,6 +1301,19 @@
                     "state": "public",
                     "groupIds": "ServiceGroupCompute",
                     "legacyId": "17509"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/f678bac4-972e-f57d-1f87-0477a0946af0",
+            "name": "f678bac4-972e-f57d-1f87-0477a0946af0",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure for Student",
+                "resourceTypes": [],
+                "metadata": {
+                    "state": "public",
+                    "legacyId": "18670"
                 }
             }
         },
@@ -1305,11 +1378,25 @@
             }
         },
         {
+            "id": "/providers/Microsoft.Support/services/1a4980f3-1f35-f111-88b4-0022482d2a39",
+            "name": "1a4980f3-1f35-f111-88b4-0022482d2a39",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure HorizonDB - Preview - Preview",
+                "resourceTypes": [],
+                "metadata": {
+                    "state": "preview",
+                    "groupIds": "ServiceGroupDatabases",
+                    "legacyId": "18717"
+                }
+            }
+        },
+        {
             "id": "/providers/Microsoft.Support/services/87fa0502-3906-93b7-e168-86e12448f690",
             "name": "87fa0502-3906-93b7-e168-86e12448f690",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "Azure Impact Reporting - Preview",
+                "displayName": "Azure Impact Reporting",
                 "resourceTypes": [],
                 "metadata": {
                     "state": "public",
@@ -1344,7 +1431,7 @@
                 "resourceTypes": [],
                 "metadata": {
                     "showinmyservices": "True",
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupSecurityIdentity",
                     "legacyId": "14997"
                 }
@@ -1379,6 +1466,20 @@
             }
         },
         {
+            "id": "/providers/Microsoft.Support/services/d85c064b-eb10-f111-8406-7ced8d1a2c32",
+            "name": "d85c064b-eb10-f111-8406-7ced8d1a2c32",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure Kubernetes Application Network - Preview",
+                "resourceTypes": [],
+                "metadata": {
+                    "state": "public",
+                    "groupIds": "ServiceGroupCompute",
+                    "legacyId": "18682"
+                }
+            }
+        },
+        {
             "id": "/providers/Microsoft.Support/services/70d82de6-3222-8f21-71f8-1912ba5ad0ae",
             "name": "70d82de6-3222-8f21-71f8-1912ba5ad0ae",
             "type": "Microsoft.Support/services",
@@ -1406,6 +1507,36 @@
                     "state": "public",
                     "groupIds": "ServiceGroupCompute",
                     "legacyId": "17338"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/27a411f5-1c59-f111-bec7-000d3a1d9906",
+            "name": "27a411f5-1c59-f111-bec7-000d3a1d9906",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure Kubernetes Service on bare metal - Preview - Preview",
+                "resourceTypes": [
+                    "Microsoft.HybridContainerService/provisionedClusterInstances"
+                ],
+                "metadata": {
+                    "state": "preview",
+                    "groupIds": "ServiceGroupCompute",
+                    "legacyId": "18765"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/bd4b6d3f-f143-f111-88b4-0022482fb63b",
+            "name": "bd4b6d3f-f143-f111-88b4-0022482fb63b",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure Linux - Preview - Preview",
+                "resourceTypes": [],
+                "metadata": {
+                    "state": "preview",
+                    "groupIds": "ServiceGroupCompute",
+                    "legacyId": "18755"
                 }
             }
         },
@@ -1443,14 +1574,48 @@
             }
         },
         {
+            "id": "/providers/Microsoft.Support/services/7bed5637-08b5-f011-bbd3-6045bddabcb3",
+            "name": "7bed5637-08b5-f011-bbd3-6045bddabcb3",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure Local max - Preview",
+                "resourceTypes": [
+                    "Microsoft.ComputeMicrosoft.NetworkCloud",
+                    "Microsoft.ComputeMicrosoft.AzureStackHCI",
+                    "Microsoft.ComputeMicrosoft.ManagedNetworkFabric"
+                ],
+                "metadata": {
+                    "state": "preview",
+                    "groupIds": "ServiceGroupCompute",
+                    "legacyId": "18656"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/2c086628-dc59-3200-c425-1c910920fb78",
+            "name": "2c086628-dc59-3200-c425-1c910920fb78",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure Local Small form factor - Preview - Preview",
+                "resourceTypes": [],
+                "metadata": {
+                    "state": "preview",
+                    "groupIds": "ServiceGroupAzureStack",
+                    "legacyId": "18625"
+                }
+            }
+        },
+        {
             "id": "/providers/Microsoft.Support/services/2bd85900-90c3-ddeb-e75e-704a93ff0ae1",
             "name": "2bd85900-90c3-ddeb-e75e-704a93ff0ae1",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "Azure Local with disconnected operations - Preview",
-                "resourceTypes": [],
+                "displayName": "Azure Local with disconnected operations",
+                "resourceTypes": [
+                    "Microsoft.Edge/disconnectedOperations"
+                ],
                 "metadata": {
-                    "state": "preview",
+                    "state": "public",
                     "groupIds": "ServiceGroupAzureStack",
                     "legacyId": "18516"
                 }
@@ -1463,8 +1628,7 @@
             "properties": {
                 "displayName": "Azure Managed Grafana",
                 "resourceTypes": [
-                    "Microsoft.Dashboard",
-                    "Microsoft.Dashboard/Grafana"
+                    "Microsoft.Dashboard/dashboards"
                 ],
                 "metadata": {
                     "state": "public",
@@ -1605,7 +1769,7 @@
                     "Microsoft.Workloads/monitors"
                 ],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupMonitoringManagement",
                     "legacyId": "17271"
                 }
@@ -1624,6 +1788,52 @@
                     "state": "public",
                     "groupIds": "ServiceGroupMonitoringManagement",
                     "legacyId": "18339"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/3f7cfc83-0a32-f111-88b3-0022482a9b11",
+            "name": "3f7cfc83-0a32-f111-88b3-0022482a9b11",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure Monitor Service Level Indicators (SLIs) - Preview",
+                "resourceTypes": [
+                    "Microsoft.Monitor/slis"
+                ],
+                "metadata": {
+                    "state": "preview",
+                    "groupIds": "ServiceGroupMonitoringManagement",
+                    "legacyId": "18716"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/cb91f909-5239-1e01-7196-8b1c77d4b549",
+            "name": "cb91f909-5239-1e01-7196-8b1c77d4b549",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure Monitor Workspace - Preview - Preview",
+                "resourceTypes": [
+                    "Microsoft.Monitor"
+                ],
+                "metadata": {
+                    "state": "preview",
+                    "groupIds": "ServiceGroupMonitoringManagement",
+                    "legacyId": "18654"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/803e6e4f-3549-f111-bec5-000d3a14ba1e",
+            "name": "803e6e4f-3549-f111-bec5-000d3a14ba1e",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure Multicloud Interconnect - Preview - Preview",
+                "resourceTypes": [],
+                "metadata": {
+                    "state": "preview",
+                    "groupIds": "ServiceGroupNetworking",
+                    "legacyId": "18756"
                 }
             }
         },
@@ -1660,10 +1870,10 @@
             "name": "6b18d0bf-b585-2b4c-27e8-bed801019002",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "Azure Native Pure Storage Krypton - Preview - Preview",
+                "displayName": "Azure Native Pure Storage Krypton - Preview",
                 "resourceTypes": [],
                 "metadata": {
-                    "state": "preview",
+                    "state": "retired",
                     "groupIds": "ServiceGroupCompute",
                     "legacyId": "18513"
                 }
@@ -1727,7 +1937,7 @@
                     "Microsoft.HybridNetwork/devices"
                 ],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupTelcoOperatorsonAzure",
                     "legacyId": "17043"
                 }
@@ -1744,6 +1954,25 @@
                     "state": "retired",
                     "groupIds": "ServiceGroupDeveloperTools",
                     "legacyId": "17078"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/7d7bdc73-e381-941a-28e6-b60656de5df0",
+            "name": "7d7bdc73-e381-941a-28e6-b60656de5df0",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure OpenAI",
+                "resourceTypes": [
+                    "Microsoft.CognitiveServices",
+                    "MICROSOFT.COGNITIVESERVICES/ACCOUNTS"
+                ],
+                "metadata": {
+                    "childcriteria": "Kind/OpenAI",
+                    "familyproductid": "87112f97-cf14-d714-03cb-28af2e422e31",
+                    "state": "public",
+                    "groupIds": "ServiceGroupIntelligenceAnalytics",
+                    "legacyId": "17714"
                 }
             }
         },
@@ -1924,7 +2153,7 @@
                     "Microsoft.MobileNetwork/mobilenetworks"
                 ],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupTelcoOperatorsonAzure",
                     "legacyId": "17743"
                 }
@@ -1955,7 +2184,7 @@
                 "displayName": "Azure Programmable Connectivity",
                 "resourceTypes": [],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupTelcoOperatorsonAzure",
                     "legacyId": "18363"
                 }
@@ -1972,7 +2201,7 @@
                     "Microsoft.Storage"
                 ],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupTelcoOperatorsonAzure",
                     "legacyId": "17360"
                 }
@@ -2131,6 +2360,22 @@
             }
         },
         {
+            "id": "/providers/Microsoft.Support/services/7e2f2a70-f0ea-d9a0-c7d8-9ac7f150082a",
+            "name": "7e2f2a70-f0ea-d9a0-c7d8-9ac7f150082a",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure SRE Agent",
+                "resourceTypes": [
+                    "Microsoft.App/agents"
+                ],
+                "metadata": {
+                    "state": "public",
+                    "groupIds": "ServiceGroupDeveloperTools",
+                    "legacyId": "18655"
+                }
+            }
+        },
+        {
             "id": "/providers/Microsoft.Support/services/2950380d-f11a-136b-1b95-017b71f25ef8",
             "name": "2950380d-f11a-136b-1b95-017b71f25ef8",
             "type": "Microsoft.Support/services",
@@ -2191,6 +2436,22 @@
             }
         },
         {
+            "id": "/providers/Microsoft.Support/services/51ae87cd-eac0-46f6-def2-a9a2311a9b1e",
+            "name": "51ae87cd-eac0-46f6-def2-a9a2311a9b1e",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Azure Storage Discovery",
+                "resourceTypes": [
+                    "microsoft.storagediscovery/storagediscoveryworkspaces"
+                ],
+                "metadata": {
+                    "state": "public",
+                    "groupIds": "ServiceGroupStorage",
+                    "legacyId": "18610"
+                }
+            }
+        },
+        {
             "id": "/providers/Microsoft.Support/services/ba5ef5c8-031a-aa1e-76b6-bd58e6f5c452",
             "name": "ba5ef5c8-031a-aa1e-76b6-bd58e6f5c452",
             "type": "Microsoft.Support/services",
@@ -2236,7 +2497,7 @@
                     "MICROSOFT.HYBRIDDATA/DATAMANAGERS"
                 ],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupStorage",
                     "serviceIdentifierName": "8000Series",
                     "legacyId": "15438"
@@ -2525,10 +2786,10 @@
             "name": "534a5b9d-dcc5-a34a-83c1-7933b1663475",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "Azure Virtual Enclaves - Preview - Preview",
+                "displayName": "Azure Virtual Enclaves - Preview",
                 "resourceTypes": [],
                 "metadata": {
-                    "state": "preview",
+                    "state": "public",
                     "groupIds": "ServiceGroupCompute",
                     "legacyId": "18544"
                 }
@@ -2722,22 +2983,6 @@
             }
         },
         {
-            "id": "/providers/Microsoft.Support/services/fca74ae8-fb8b-53d4-39cb-105200f54379",
-            "name": "fca74ae8-fb8b-53d4-39cb-105200f54379",
-            "type": "Microsoft.Support/services",
-            "properties": {
-                "displayName": "Bing Search APIs",
-                "resourceTypes": [
-                    "Microsoft.Bing"
-                ],
-                "metadata": {
-                    "state": "public",
-                    "groupIds": "ServiceGroupIntelligenceAnalytics",
-                    "legacyId": "17301"
-                }
-            }
-        },
-        {
             "id": "/providers/Microsoft.Support/services/e32f645c-017d-0e20-3f90-6baba137f3aa",
             "name": "e32f645c-017d-0e20-3f90-6baba137f3aa",
             "type": "Microsoft.Support/services",
@@ -2890,7 +3135,7 @@
                     "Microsoft.ChangeAnalysis"
                 ],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupMonitoringManagement",
                     "legacyId": "17816"
                 }
@@ -3015,23 +3260,6 @@
                     "state": "retired",
                     "groupIds": "ServiceGroupMonitoringManagement",
                     "legacyId": "16347"
-                }
-            }
-        },
-        {
-            "id": "/providers/Microsoft.Support/services/87112f97-cf14-d714-03cb-28af2e422e31",
-            "name": "87112f97-cf14-d714-03cb-28af2e422e31",
-            "type": "Microsoft.Support/services",
-            "properties": {
-                "displayName": "Cognitive Services",
-                "resourceTypes": [
-                    "MICROSOFT.COGNITIVESERVICES/ACCOUNTS"
-                ],
-                "metadata": {
-                    "isfamilyproduct": "True",
-                    "state": "public",
-                    "groupIds": "ServiceGroupIntelligenceAnalytics",
-                    "legacyId": "16121"
                 }
             }
         },
@@ -3298,7 +3526,7 @@
                 "metadata": {
                     "childcriteria": "kind/Personalizer",
                     "familyproductid": "87112f97-cf14-d714-03cb-28af2e422e31",
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupIntelligenceAnalytics",
                     "legacyId": "17260"
                 }
@@ -3316,7 +3544,7 @@
                 "metadata": {
                     "childcriteria": "Kind/QnAMaker",
                     "familyproductid": "87112f97-cf14-d714-03cb-28af2e422e31",
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupIntelligenceAnalytics",
                     "legacyId": "16919"
                 }
@@ -3419,7 +3647,7 @@
                     "Microsoft.VoiceServices/CommunicationsGateways"
                 ],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupTelcoOperatorsonAzure",
                     "legacyId": "18018"
                 }
@@ -3870,10 +4098,10 @@
             "name": "9d79109e-b1d9-b70c-a699-1bdec6bb9be7",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "Dell Powerscale for Microsoft Azure, an Azure Native Service - Preview",
+                "displayName": "Dell Powerscale for Microsoft Azure, an Azure Native Service",
                 "resourceTypes": [],
                 "metadata": {
-                    "state": "preview",
+                    "state": "public",
                     "groupIds": "ServiceGroupStorage",
                     "legacyId": "18595"
                 }
@@ -4077,6 +4305,22 @@
             }
         },
         {
+            "id": "/providers/Microsoft.Support/services/d9a42f90-391e-f111-8341-000d3a55fb3b",
+            "name": "d9a42f90-391e-f111-8341-000d3a55fb3b",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Essential Machine Management",
+                "resourceTypes": [
+                    "Microsoft.ManagedOps/managedOps"
+                ],
+                "metadata": {
+                    "state": "public",
+                    "groupIds": "ServiceGroupMonitoringManagement",
+                    "legacyId": "18679"
+                }
+            }
+        },
+        {
             "id": "/providers/Microsoft.Support/services/bfe4c4f0-96eb-41a9-a9aa-23a3b5ed9974",
             "name": "bfe4c4f0-96eb-41a9-a9aa-23a3b5ed9974",
             "type": "Microsoft.Support/services",
@@ -4263,13 +4507,31 @@
                 "resourceTypes": [
                     "MICROSOFT.CLASSICSTORAGE/STORAGEACCOUNTS",
                     "MICROSOFT.STORAGE/STORAGEACCOUNTS",
-                    "MICROSOFT.STORAGESYNC/STORAGESYNCSERVICES"
+                    "MICROSOFT.STORAGESYNC/STORAGESYNCSERVICES",
+                    "Microsoft.FileShares/fileShares"
                 ],
                 "metadata": {
                     "disableautoselect": "True",
                     "state": "public",
                     "groupIds": "ServiceGroupStorage",
                     "legacyId": "16460"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/87112f97-cf14-d714-03cb-28af2e422e31",
+            "name": "87112f97-cf14-d714-03cb-28af2e422e31",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Foundry Tools",
+                "resourceTypes": [
+                    "MICROSOFT.COGNITIVESERVICES/ACCOUNTS"
+                ],
+                "metadata": {
+                    "isfamilyproduct": "True",
+                    "state": "public",
+                    "groupIds": "ServiceGroupIntelligenceAnalytics",
+                    "legacyId": "16121"
                 }
             }
         },
@@ -4297,7 +4559,8 @@
             "properties": {
                 "displayName": "Front Door Standard and Premium",
                 "resourceTypes": [
-                    "microsoft.cdn/profiles"
+                    "microsoft.cdn/profiles",
+                    "Microsoft.Cdn/edgeActions"
                 ],
                 "metadata": {
                     "state": "public",
@@ -4338,7 +4601,7 @@
                 "metadata": {
                     "childcriteria": "Kind/functionapp,linux,kubernetes",
                     "familyproductid": "5ce8de69-abba-65a0-e0e4-a684bcbc7931",
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupCompute",
                     "serviceIdentifierName": "FunctionApp",
                     "legacyId": "17531"
@@ -4399,6 +4662,22 @@
                     "state": "public",
                     "groupIds": "ServiceGroupMicrosoftEntra",
                     "legacyId": "18053"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/fca74ae8-fb8b-53d4-39cb-105200f54379",
+            "name": "fca74ae8-fb8b-53d4-39cb-105200f54379",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Grounding with Bing Search",
+                "resourceTypes": [
+                    "Microsoft.Bing"
+                ],
+                "metadata": {
+                    "state": "public",
+                    "groupIds": "ServiceGroupIntelligenceAnalytics",
+                    "legacyId": "17301"
                 }
             }
         },
@@ -4567,12 +4846,12 @@
             "name": "41fbccfa-2dd8-e0c3-1d13-980933020bde",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "Health Models - Preview",
+                "displayName": "Health Models",
                 "resourceTypes": [
                     "Microsoft.CloudHealth"
                 ],
                 "metadata": {
-                    "state": "preview",
+                    "state": "public",
                     "groupIds": "ServiceGroupMonitoringManagement",
                     "legacyId": "18337"
                 }
@@ -4801,7 +5080,7 @@
                 "displayName": "Intelligent Recommendations",
                 "resourceTypes": [],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupIntelligenceAnalytics",
                     "legacyId": "17491"
                 }
@@ -4943,7 +5222,7 @@
             "name": "7abd0735-9829-ba74-d1a8-9b1c50ccb410",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "Key Manager for Kubernetes",
+                "displayName": "Key Manager for Kubernetes - Preview",
                 "resourceTypes": [],
                 "metadata": {
                     "state": "public",
@@ -5175,7 +5454,7 @@
                 "metadata": {
                     "childcriteria": "Kind/functionapp,linux,workflowapp,kubernetes",
                     "familyproductid": "9239daee-9951-e495-0aee-bf6b73708882",
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupWebMobile",
                     "serviceIdentifierName": "logicapp",
                     "legacyId": "17532"
@@ -5210,12 +5489,28 @@
                     "Microsoft.Web/sites"
                 ],
                 "metadata": {
-                    "childcriteria": "Type/Microsoft.Web/sites",
+                    "childcriteria": "Type/Microsoft.Web/sites;Type/Microsoft.App/containerApps",
                     "familyproductid": "9239daee-9951-e495-0aee-bf6b73708882",
                     "state": "public",
                     "groupIds": "ServiceGroupWebMobile",
                     "serviceIdentifierName": "logicapp",
                     "legacyId": "17378"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/868c6f9c-9e5a-f111-bec7-7c1e527ef7b0",
+            "name": "868c6f9c-9e5a-f111-bec7-7c1e527ef7b0",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Logic Apps Automation - Preview",
+                "resourceTypes": [
+                    "Microsoft.Logic/automationProjects"
+                ],
+                "metadata": {
+                    "state": "preview",
+                    "groupIds": "ServiceGroupDeveloperTools",
+                    "legacyId": "18766"
                 }
             }
         },
@@ -5230,6 +5525,19 @@
                     "state": "retired",
                     "groupIds": "ServiceGroupMonitoringManagement",
                     "legacyId": "17504"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/8849a085-37c9-28fc-13cf-5595ca5fea47",
+            "name": "8849a085-37c9-28fc-13cf-5595ca5fea47",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "M365",
+                "resourceTypes": [],
+                "metadata": {
+                    "state": "public",
+                    "legacyId": "18671"
                 }
             }
         },
@@ -5463,7 +5771,7 @@
             "name": "9025e46c-8ba1-d6c7-9895-a93a820a3e9f",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "Microsoft Azure Cloud HSM - Preview",
+                "displayName": "Microsoft Azure Cloud HSM",
                 "resourceTypes": [
                     "Microsoft.HardwareSecurityModules/cloudHsmClusters"
                 ],
@@ -5482,7 +5790,7 @@
                 "displayName": "Microsoft Azure Data Manager for Agriculture",
                 "resourceTypes": [],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupIOT",
                     "legacyId": "17028"
                 }
@@ -5523,7 +5831,7 @@
             "name": "21eec41f-4690-ca38-cf7c-93b3d8584ace",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "Microsoft Connected Cache for ENT and EDU - Preview",
+                "displayName": "Microsoft Connected Cache for ENT and EDU",
                 "resourceTypes": [
                     "Microsoft.ConnectedCache/cacheNodes"
                 ],
@@ -5576,20 +5884,6 @@
                     "state": "retired",
                     "groupIds": "ServiceGroupIOT",
                     "legacyId": "16918"
-                }
-            }
-        },
-        {
-            "id": "/providers/Microsoft.Support/services/89077980-9234-5466-6e41-2b284c668f8f",
-            "name": "89077980-9234-5466-6e41-2b284c668f8f",
-            "type": "Microsoft.Support/services",
-            "properties": {
-                "displayName": "Microsoft Copilot in Azure",
-                "resourceTypes": [],
-                "metadata": {
-                    "state": "public",
-                    "groupIds": "ServiceGroupMonitoringManagement",
-                    "legacyId": "18328"
                 }
             }
         },
@@ -5718,12 +6012,28 @@
                 "displayName": "Microsoft Dev Box",
                 "resourceTypes": [
                     "Microsoft.DevCenter",
-                    "Microsoft.DevCenter/devCenters"
+                    "Microsoft.DevCenter/devCenters",
+                    "Microsoft.DevCenter/projects",
+                    "Microsoft.DevCenter/projects/pools",
+                    "Microsoft.DevCenter/devcenters/devboxdefinitions"
                 ],
                 "metadata": {
                     "state": "public",
                     "groupIds": "ServiceGroupDeveloperTools",
                     "legacyId": "17466"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/1d74de49-8144-1031-c258-5cc751620300",
+            "name": "1d74de49-8144-1031-c258-5cc751620300",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Microsoft Discovery",
+                "resourceTypes": [],
+                "metadata": {
+                    "state": "public",
+                    "legacyId": "18644"
                 }
             }
         },
@@ -5739,6 +6049,21 @@
                     "state": "public",
                     "groupIds": "ServiceGroupMicrosoftEntra",
                     "legacyId": "17946"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/e44cd2fd-ceb4-f011-bbd3-6045bddabcb3",
+            "name": "e44cd2fd-ceb4-f011-bbd3-6045bddabcb3",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Microsoft Entra Agent ID",
+                "resourceTypes": [],
+                "metadata": {
+                    "visible": "ActiveDirectory",
+                    "state": "public",
+                    "groupIds": "ServiceGroupMicrosoftEntra",
+                    "legacyId": "18657"
                 }
             }
         },
@@ -5828,7 +6153,7 @@
                 "resourceTypes": [],
                 "metadata": {
                     "visible": "ActiveDirectory",
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupMicrosoftEntra",
                     "legacyId": "17740"
                 }
@@ -5912,6 +6237,37 @@
             }
         },
         {
+            "id": "/providers/Microsoft.Support/services/760f8b62-454d-f111-bec6-7c1e527ef7b0",
+            "name": "760f8b62-454d-f111-bec6-7c1e527ef7b0",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Microsoft for Startups Support - Preview",
+                "resourceTypes": [],
+                "metadata": {
+                    "state": "preview",
+                    "legacyId": "18760"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/31af6335-2e73-ce48-c02e-6b9473b59f7a",
+            "name": "31af6335-2e73-ce48-c02e-6b9473b59f7a",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Microsoft Foundry",
+                "resourceTypes": [
+                    "Microsoft.CognitiveServices/Accounts"
+                ],
+                "metadata": {
+                    "childcriteria": "kind/AIServices",
+                    "familyproductid": "87112f97-cf14-d714-03cb-28af2e422e31",
+                    "state": "public",
+                    "groupIds": "ServiceGroupIntelligenceAnalytics",
+                    "legacyId": "18267"
+                }
+            }
+        },
+        {
             "id": "/providers/Microsoft.Support/services/3f816e19-cbf7-f192-a725-63c0ebe7d07d",
             "name": "3f816e19-cbf7-f192-a725-63c0ebe7d07d",
             "type": "Microsoft.Support/services",
@@ -5949,7 +6305,7 @@
                 "resourceTypes": [],
                 "metadata": {
                     "visible": "ActiveDirectory",
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupMicrosoftGraph",
                     "legacyId": "16952"
                 }
@@ -6114,7 +6470,7 @@
                     "Microsoft.AzurePlaywrightService/accounts"
                 ],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupDeveloperTools",
                     "legacyId": "17935"
                 }
@@ -6149,6 +6505,20 @@
                     "state": "retired",
                     "groupIds": "ServiceGroupDeveloperTools",
                     "legacyId": "17313"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/b5acda84-7cbd-123d-649c-a78cdfb1ed54",
+            "name": "b5acda84-7cbd-123d-649c-a78cdfb1ed54",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Microsoft Security Store",
+                "resourceTypes": [],
+                "metadata": {
+                    "state": "public",
+                    "groupIds": "ServiceGroupSecurityIdentity",
+                    "legacyId": "18643"
                 }
             }
         },
@@ -6235,10 +6605,10 @@
             "name": "901353dc-1f85-3649-cf76-c92822f5bc1d",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "MongoDB Atlas",
+                "displayName": "MongoDB Atlas - Preview",
                 "resourceTypes": [],
                 "metadata": {
-                    "state": "public",
+                    "state": "preview",
                     "groupIds": "ServiceGroupMonitoringManagement",
                     "legacyId": "18588"
                 }
@@ -6428,25 +6798,6 @@
             }
         },
         {
-            "id": "/providers/Microsoft.Support/services/7d7bdc73-e381-941a-28e6-b60656de5df0",
-            "name": "7d7bdc73-e381-941a-28e6-b60656de5df0",
-            "type": "Microsoft.Support/services",
-            "properties": {
-                "displayName": "OpenAI",
-                "resourceTypes": [
-                    "Microsoft.CognitiveServices",
-                    "MICROSOFT.COGNITIVESERVICES/ACCOUNTS"
-                ],
-                "metadata": {
-                    "childcriteria": "Kind/OpenAI",
-                    "familyproductid": "87112f97-cf14-d714-03cb-28af2e422e31",
-                    "state": "public",
-                    "groupIds": "ServiceGroupIntelligenceAnalytics",
-                    "legacyId": "17714"
-                }
-            }
-        },
-        {
             "id": "/providers/Microsoft.Support/services/9b3c3bfb-dd53-97dc-1879-90567cfe2a7c",
             "name": "9b3c3bfb-dd53-97dc-1879-90567cfe2a7c",
             "type": "Microsoft.Support/services",
@@ -6488,6 +6839,22 @@
                     "state": "public",
                     "groupIds": "ServiceGroupNetworking",
                     "legacyId": "16932"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/e1c6d165-c58c-ddba-4896-931a5d1edaed",
+            "name": "e1c6d165-c58c-ddba-4896-931a5d1edaed",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "Playwright Workspaces",
+                "resourceTypes": [
+                    "Microsoft.AzurePlaywrightService/accounts"
+                ],
+                "metadata": {
+                    "state": "public",
+                    "groupIds": "ServiceGroupDeveloperTools",
+                    "legacyId": "18626"
                 }
             }
         },
@@ -6642,7 +7009,7 @@
                     "Microsoft.MixedReality/RemoteRenderingAccounts"
                 ],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupMixedReality",
                     "legacyId": "16997"
                 }
@@ -6687,23 +7054,6 @@
                     "state": "retired",
                     "groupIds": "ServiceGroupCompute",
                     "legacyId": "17029"
-                }
-            }
-        },
-        {
-            "id": "/providers/Microsoft.Support/services/dd1ed832-cfdd-b06b-d11b-77b590a10d4c",
-            "name": "dd1ed832-cfdd-b06b-d11b-77b590a10d4c",
-            "type": "Microsoft.Support/services",
-            "properties": {
-                "displayName": "SAP HANA Large Instance",
-                "resourceTypes": [
-                    "Microsoft.HanaOnAzure/sapMonitors",
-                    "Microsoft.HanaOnAzure/hanaInstances"
-                ],
-                "metadata": {
-                    "state": "public",
-                    "groupIds": "ServiceGroupCompute",
-                    "legacyId": "16208"
                 }
             }
         },
@@ -6901,13 +7251,13 @@
             "name": "fb7709dd-65a6-1771-8c35-ada550fc81cb",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "Service Groups - Preview - Preview",
+                "displayName": "Service Groups - Preview",
                 "resourceTypes": [
                     "Microsoft.Management/ServiceGroups"
                 ],
                 "metadata": {
-                    "state": "preview",
-                    "groupIds": "ServiceGroupMonitoringManagement,ArmResourceIdsMicrosoftManagement/ServiceGroups",
+                    "state": "public",
+                    "groupIds": "ServiceGroupMonitoringManagement",
                     "legacyId": "18580"
                 }
             }
@@ -6922,6 +7272,23 @@
                 "metadata": {
                     "state": "retired",
                     "legacyId": "15537"
+                }
+            }
+        },
+        {
+            "id": "/providers/Microsoft.Support/services/dd1ed832-cfdd-b06b-d11b-77b590a10d4c",
+            "name": "dd1ed832-cfdd-b06b-d11b-77b590a10d4c",
+            "type": "Microsoft.Support/services",
+            "properties": {
+                "displayName": "SHLI",
+                "resourceTypes": [
+                    "Microsoft.HanaOnAzure/sapMonitors",
+                    "Microsoft.HanaOnAzure/hanaInstances"
+                ],
+                "metadata": {
+                    "state": "public",
+                    "groupIds": "ServiceGroupCompute",
+                    "legacyId": "16208"
                 }
             }
         },
@@ -7236,22 +7603,6 @@
             }
         },
         {
-            "id": "/providers/Microsoft.Support/services/903c399e-0f94-1b12-3ac3-b87a17707398",
-            "name": "903c399e-0f94-1b12-3ac3-b87a17707398",
-            "type": "Microsoft.Support/services",
-            "properties": {
-                "displayName": "Trusted Signing - Preview",
-                "resourceTypes": [
-                    "Microsoft.CodeSigning/CodeSigningAccounts"
-                ],
-                "metadata": {
-                    "state": "public",
-                    "groupIds": "ServiceGroupDeveloperTools",
-                    "legacyId": "17921"
-                }
-            }
-        },
-        {
             "id": "/providers/Microsoft.Support/services/bee64be4-e422-0a6d-51b0-322baf2fb3fd",
             "name": "bee64be4-e422-0a6d-51b0-322baf2fb3fd",
             "type": "Microsoft.Support/services",
@@ -7307,7 +7658,7 @@
                     "MICROSOFT.VIRTUALMACHINES/CLOUDFOUNDRY"
                 ],
                 "metadata": {
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupCompute",
                     "legacyId": "16065"
                 }
@@ -7453,9 +7804,7 @@
                 "displayName": "Virtual Network",
                 "resourceTypes": [
                     "MICROSOFT.NETWORK/VIRTUALNETWORKS",
-                    "MICROSOFT.CLASSICNETWORK/VIRTUALNETWORKS",
-                    "MICROSOFT.NETWORK/NETWORKINTERFACES",
-                    "Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkinterfaces"
+                    "MICROSOFT.CLASSICNETWORK/VIRTUALNETWORKS"
                 ],
                 "metadata": {
                     "state": "public",
@@ -7593,7 +7942,7 @@
                 "metadata": {
                     "childcriteria": "Kind/app,linux,kubernetes",
                     "familyproductid": "b452a42b-3779-64de-532c-8a32738357a6",
-                    "state": "public",
+                    "state": "retired",
                     "groupIds": "ServiceGroupWebMobile",
                     "serviceIdentifierName": "WebAppLinux",
                     "legacyId": "17530"
@@ -7664,16 +8013,16 @@
             "name": "058eeef6-ec4f-45ec-f290-a4e952b01dd2",
             "type": "Microsoft.Support/services",
             "properties": {
-                "displayName": "workload orchestration - Preview",
+                "displayName": "workload orchestration",
                 "resourceTypes": [
                     "Microsoft.edge"
                 ],
                 "metadata": {
-                    "state": "preview",
+                    "state": "public",
                     "groupIds": "ServiceGroupAzureStackEdge",
                     "legacyId": "18596"
                 }
             }
-        }
-    ]
+    }
+]
 }

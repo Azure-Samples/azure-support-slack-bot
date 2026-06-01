@@ -71,6 +71,13 @@
       ]
     },
     {
+      "id": "/providers/Microsoft.Support/services/2bd85900-90c3-ddeb-e75e-704a93ff0ae1",
+      "displayName": "Azure Local with disconnected operations",
+      "resourceTypes": [
+        "Microsoft.Edge/disconnectedOperations"
+      ]
+    },
+    {
       "id": "/providers/Microsoft.Support/services/25df0630-70d6-ecae-eceb-f0e624e7485b",
       "displayName": "Azure Site Recovery on Azure Stack Hub",
       "resourceTypes": []
@@ -111,6 +118,13 @@
   ],
   "Azure Stack Edge": [
     {
+      "id": "/providers/Microsoft.Support/services/63ab8421-526f-63b5-7104-9fced5915bcb",
+      "displayName": "Azure Edge RAG",
+      "resourceTypes": [
+        "Microsoft.KubernetesConfiguration/extensions/edgeragdemo"
+      ]
+    },
+    {
       "id": "/providers/Microsoft.Support/services/2950380d-f11a-136b-1b95-017b71f25ef8",
       "displayName": "Azure Stack Edge",
       "resourceTypes": [
@@ -126,6 +140,13 @@
       "id": "/providers/Microsoft.Support/services/65f78722-e5a1-858a-6d66-0d5640d688a2",
       "displayName": "Azure Stack Edge Pro R",
       "resourceTypes": []
+    },
+    {
+      "id": "/providers/Microsoft.Support/services/058eeef6-ec4f-45ec-f290-a4e952b01dd2",
+      "displayName": "workload orchestration",
+      "resourceTypes": [
+        "Microsoft.edge"
+      ]
     }
   ],
   "Compute": [
@@ -388,11 +409,6 @@
       "resourceTypes": []
     },
     {
-      "id": "/providers/Microsoft.Support/services/7abd0735-9829-ba74-d1a8-9b1c50ccb410",
-      "displayName": "Key Manager for Kubernetes",
-      "resourceTypes": []
-    },
-    {
       "id": "/providers/Microsoft.Support/services/5a3a423f-8667-9095-1770-0a554a934512",
       "displayName": "Kubernetes Service (AKS)",
       "resourceTypes": [
@@ -432,14 +448,6 @@
       "resourceTypes": []
     },
     {
-      "id": "/providers/Microsoft.Support/services/dd1ed832-cfdd-b06b-d11b-77b590a10d4c",
-      "displayName": "SAP HANA Large Instance",
-      "resourceTypes": [
-        "Microsoft.HanaOnAzure/sapMonitors",
-        "Microsoft.HanaOnAzure/hanaInstances"
-      ]
-    },
-    {
       "id": "/providers/Microsoft.Support/services/f66fac5c-01e5-e8db-2ef8-e1a98a88e214",
       "displayName": "SAP on Azure",
       "resourceTypes": [
@@ -466,6 +474,14 @@
       "id": "/providers/Microsoft.Support/services/a76b7230-2d2f-b294-8189-319db5e5d116",
       "displayName": "Service Fabric on Linux",
       "resourceTypes": []
+    },
+    {
+      "id": "/providers/Microsoft.Support/services/dd1ed832-cfdd-b06b-d11b-77b590a10d4c",
+      "displayName": "SHLI",
+      "resourceTypes": [
+        "Microsoft.HanaOnAzure/sapMonitors",
+        "Microsoft.HanaOnAzure/hanaInstances"
+      ]
     },
     {
       "id": "/providers/Microsoft.Support/services/722ccc66-c988-d2ac-1ec6-b7aebc857f2d",
@@ -553,10 +569,10 @@
       ]
     },
     {
-      "id": "/providers/Microsoft.Support/services/332c304e-d81f-fb73-53fa-32e02c9929b8",
-      "displayName": "Azure Cosmos DB for MongoDB (vCore)",
+      "id": "/providers/Microsoft.Support/services/3463058f-eeb7-f953-c74f-d093bb790e9e",
+      "displayName": "Azure Cosmos DB Fleet",
       "resourceTypes": [
-        "MICROSOFT.DOCUMENTDB/MONGOCLUSTERS"
+        "Microsoft.DocumentDB/fleets"
       ]
     },
     {
@@ -620,6 +636,13 @@
       "displayName": "Azure Database for PostgreSQL single server",
       "resourceTypes": [
         "MICROSOFT.DBFORPOSTGRESQL/SERVERS"
+      ]
+    },
+    {
+      "id": "/providers/Microsoft.Support/services/332c304e-d81f-fb73-53fa-32e02c9929b8",
+      "displayName": "Azure DocumentDB (with MongoDB compatibility)",
+      "resourceTypes": [
+        "MICROSOFT.DOCUMENTDB/MONGOCLUSTERS"
       ]
     },
     {
@@ -747,6 +770,13 @@
       "resourceTypes": []
     },
     {
+      "id": "/providers/Microsoft.Support/services/903c399e-0f94-1b12-3ac3-b87a17707398",
+      "displayName": "Artifact Signing",
+      "resourceTypes": [
+        "Microsoft.CodeSigning/CodeSigningAccounts"
+      ]
+    },
+    {
       "id": "/providers/Microsoft.Support/services/cd1e630f-be69-dde7-f0ee-899b33e765d6",
       "displayName": "Azure Deployment Environments",
       "resourceTypes": [
@@ -769,6 +799,11 @@
       ]
     },
     {
+      "id": "/providers/Microsoft.Support/services/87fa0502-3906-93b7-e168-86e12448f690",
+      "displayName": "Azure Impact Reporting",
+      "resourceTypes": []
+    },
+    {
       "id": "/providers/Microsoft.Support/services/e29406fa-af70-5215-e29b-9c9b7f5204d3",
       "displayName": "Azure Kinect Dev Kit",
       "resourceTypes": []
@@ -779,6 +814,13 @@
       "resourceTypes": [
         "Microsoft.LoadTestService",
         "Microsoft.LoadTestService/loadtests"
+      ]
+    },
+    {
+      "id": "/providers/Microsoft.Support/services/7e2f2a70-f0ea-d9a0-c7d8-9ac7f150082a",
+      "displayName": "Azure SRE Agent",
+      "resourceTypes": [
+        "Microsoft.App/agents"
       ]
     },
     {
@@ -851,7 +893,10 @@
       "displayName": "Microsoft Dev Box",
       "resourceTypes": [
         "Microsoft.DevCenter",
-        "Microsoft.DevCenter/devCenters"
+        "Microsoft.DevCenter/devCenters",
+        "Microsoft.DevCenter/projects",
+        "Microsoft.DevCenter/projects/pools",
+        "Microsoft.DevCenter/devcenters/devboxdefinitions"
       ]
     },
     {
@@ -874,6 +919,13 @@
       "resourceTypes": [
         "Microsoft.TestBase/testBaseAccounts/packages",
         "Microsoft.TestBase/testBaseAccounts"
+      ]
+    },
+    {
+      "id": "/providers/Microsoft.Support/services/e1c6d165-c58c-ddba-4896-931a5d1edaed",
+      "displayName": "Playwright Workspaces",
+      "resourceTypes": [
+        "Microsoft.AzurePlaywrightService/accounts"
       ]
     },
     {
@@ -1094,13 +1146,6 @@
       "resourceTypes": []
     },
     {
-      "id": "/providers/Microsoft.Support/services/31af6335-2e73-ce48-c02e-6b9473b59f7a",
-      "displayName": "Azure AI Foundry",
-      "resourceTypes": [
-        "Microsoft.CognitiveServices/Accounts"
-      ]
-    },
-    {
       "id": "/providers/Microsoft.Support/services/1fa66b97-bda0-718f-934c-54d4a795d83c",
       "displayName": "Azure Bot SDKs/Development",
       "resourceTypes": []
@@ -1111,10 +1156,11 @@
       "resourceTypes": []
     },
     {
-      "id": "/providers/Microsoft.Support/services/fca74ae8-fb8b-53d4-39cb-105200f54379",
-      "displayName": "Bing Search APIs",
+      "id": "/providers/Microsoft.Support/services/7d7bdc73-e381-941a-28e6-b60656de5df0",
+      "displayName": "Azure OpenAI",
       "resourceTypes": [
-        "Microsoft.Bing"
+        "Microsoft.CognitiveServices",
+        "MICROSOFT.COGNITIVESERVICES/ACCOUNTS"
       ]
     },
     {
@@ -1129,13 +1175,6 @@
       "displayName": "Bot Service",
       "resourceTypes": [
         "Microsoft.BotService/botServices"
-      ]
-    },
-    {
-      "id": "/providers/Microsoft.Support/services/87112f97-cf14-d714-03cb-28af2e422e31",
-      "displayName": "Cognitive Services",
-      "resourceTypes": [
-        "MICROSOFT.COGNITIVESERVICES/ACCOUNTS"
       ]
     },
     {
@@ -1331,6 +1370,20 @@
       ]
     },
     {
+      "id": "/providers/Microsoft.Support/services/87112f97-cf14-d714-03cb-28af2e422e31",
+      "displayName": "Foundry Tools",
+      "resourceTypes": [
+        "MICROSOFT.COGNITIVESERVICES/ACCOUNTS"
+      ]
+    },
+    {
+      "id": "/providers/Microsoft.Support/services/fca74ae8-fb8b-53d4-39cb-105200f54379",
+      "displayName": "Grounding with Bing Search",
+      "resourceTypes": [
+        "Microsoft.Bing"
+      ]
+    },
+    {
       "id": "/providers/Microsoft.Support/services/5ffad63a-3267-d6b7-2fa1-6d9134c1fa62",
       "displayName": "HDInsight Service",
       "resourceTypes": [
@@ -1411,6 +1464,13 @@
       ]
     },
     {
+      "id": "/providers/Microsoft.Support/services/31af6335-2e73-ce48-c02e-6b9473b59f7a",
+      "displayName": "Microsoft Foundry",
+      "resourceTypes": [
+        "Microsoft.CognitiveServices/Accounts"
+      ]
+    },
+    {
       "id": "/providers/Microsoft.Support/services/3f816e19-cbf7-f192-a725-63c0ebe7d07d",
       "displayName": "Microsoft Genomics",
       "resourceTypes": []
@@ -1431,14 +1491,6 @@
       "id": "/providers/Microsoft.Support/services/176fac6b-1982-68b4-6f2e-3e5d3a0c99a4",
       "displayName": "Open Datasets",
       "resourceTypes": []
-    },
-    {
-      "id": "/providers/Microsoft.Support/services/7d7bdc73-e381-941a-28e6-b60656de5df0",
-      "displayName": "OpenAI",
-      "resourceTypes": [
-        "Microsoft.CognitiveServices",
-        "MICROSOFT.COGNITIVESERVICES/ACCOUNTS"
-      ]
     },
     {
       "id": "/providers/Microsoft.Support/services/3faebc17-db7f-212f-8536-9a5048474831",
@@ -1489,6 +1541,11 @@
     {
       "id": "/providers/Microsoft.Support/services/d3830e0b-a1b1-923f-d2bb-7ebc41dcbc39",
       "displayName": "Microsoft Entra Admin Center",
+      "resourceTypes": []
+    },
+    {
+      "id": "/providers/Microsoft.Support/services/e44cd2fd-ceb4-f011-bbd3-6045bddabcb3",
+      "displayName": "Microsoft Entra Agent ID",
       "resourceTypes": []
     },
     {
@@ -1677,6 +1734,15 @@
       ]
     },
     {
+      "id": "/providers/Microsoft.Support/services/4454e11c-5aee-eb5b-f5c9-f3cd976a6bd3",
+      "displayName": "Azure Arc Gateway",
+      "resourceTypes": [
+        "Microsoft.hybridcompute/machines",
+        "Microsoft.AzureStackHCI/clusters",
+        "Microsoft.Kubernetes/connectedClusters"
+      ]
+    },
+    {
       "id": "/providers/Microsoft.Support/services/8311c4cd-98b2-8738-b7d6-fe63143da8af",
       "displayName": "Azure Arc site manager",
       "resourceTypes": [
@@ -1707,11 +1773,15 @@
       ]
     },
     {
+      "id": "/providers/Microsoft.Support/services/89077980-9234-5466-6e41-2b284c668f8f",
+      "displayName": "Azure Copilot",
+      "resourceTypes": []
+    },
+    {
       "id": "/providers/Microsoft.Support/services/07112d69-b92c-27dd-4864-ff0d63e503fd",
       "displayName": "Azure Managed Grafana",
       "resourceTypes": [
-        "Microsoft.Dashboard",
-        "Microsoft.Dashboard/Grafana"
+        "Microsoft.Dashboard/dashboards"
       ]
     },
     {
@@ -1879,6 +1949,13 @@
       "resourceTypes": []
     },
     {
+      "id": "/providers/Microsoft.Support/services/d9a42f90-391e-f111-8341-000d3a55fb3b",
+      "displayName": "Essential Machine Management",
+      "resourceTypes": [
+        "Microsoft.ManagedOps/managedOps"
+      ]
+    },
+    {
       "id": "/providers/Microsoft.Support/services/bfe4c4f0-96eb-41a9-a9aa-23a3b5ed9974",
       "displayName": "Event Grid",
       "resourceTypes": [
@@ -1887,6 +1964,13 @@
         "Microsoft.EventGrid/systemTopics",
         "Microsoft.EventGrid/partnerTopics",
         "Microsoft.EventGrid/namespaces"
+      ]
+    },
+    {
+      "id": "/providers/Microsoft.Support/services/41fbccfa-2dd8-e0c3-1d13-980933020bde",
+      "displayName": "Health Models",
+      "resourceTypes": [
+        "Microsoft.CloudHealth"
       ]
     },
     {
@@ -1976,6 +2060,13 @@
       "resourceTypes": []
     },
     {
+      "id": "/providers/Microsoft.Support/services/21eec41f-4690-ca38-cf7c-93b3d8584ace",
+      "displayName": "Microsoft Connected Cache for ENT and EDU",
+      "resourceTypes": [
+        "Microsoft.ConnectedCache/cacheNodes"
+      ]
+    },
+    {
       "id": "/providers/Microsoft.Support/services/01576e56-6662-d99f-3032-384fd97e95bc",
       "displayName": "Microsoft Connected Cache for ISPs",
       "resourceTypes": [
@@ -1984,18 +2075,8 @@
       ]
     },
     {
-      "id": "/providers/Microsoft.Support/services/89077980-9234-5466-6e41-2b284c668f8f",
-      "displayName": "Microsoft Copilot in Azure",
-      "resourceTypes": []
-    },
-    {
       "id": "/providers/Microsoft.Support/services/389d15a1-c6fa-bbb6-f3fd-523a62a2b3c5",
       "displayName": "Microsoft Intune",
-      "resourceTypes": []
-    },
-    {
-      "id": "/providers/Microsoft.Support/services/901353dc-1f85-3649-cf76-c92822f5bc1d",
-      "displayName": "MongoDB Atlas",
       "resourceTypes": []
     },
     {
@@ -2119,7 +2200,6 @@
       "id": "/providers/Microsoft.Support/services/f1e803c0-d4aa-156d-8507-3f9e5e4e1504",
       "displayName": "Azure Firewall Manager",
       "resourceTypes": [
-        "Microsoft.Network/firewallPolicies",
         "Microsoft.Network/firewallPolicies"
       ]
     },
@@ -2216,7 +2296,8 @@
       "id": "/providers/Microsoft.Support/services/2a1d6261-5ecd-a128-739f-9bd4f2154ba5",
       "displayName": "Front Door Standard and Premium",
       "resourceTypes": [
-        "microsoft.cdn/profiles"
+        "microsoft.cdn/profiles",
+        "Microsoft.Cdn/edgeActions"
       ]
     },
     {
@@ -2295,9 +2376,7 @@
       "displayName": "Virtual Network",
       "resourceTypes": [
         "MICROSOFT.NETWORK/VIRTUALNETWORKS",
-        "MICROSOFT.CLASSICNETWORK/VIRTUALNETWORKS",
-        "MICROSOFT.NETWORK/NETWORKINTERFACES",
-        "Microsoft.Compute/virtualMachineScaleSets/virtualMachines/networkinterfaces"
+        "MICROSOFT.CLASSICNETWORK/VIRTUALNETWORKS"
       ]
     },
     {
@@ -2336,6 +2415,11 @@
     {
       "id": "/providers/Microsoft.Support/services/862f5cc8-0f41-97a5-d2d8-940d7aba6de4",
       "displayName": "App Compliance Automation Tool for Microsoft 365",
+      "resourceTypes": []
+    },
+    {
+      "id": "/providers/Microsoft.Support/services/18db7a4a-de20-4ae2-0e5c-5efb0698c42c",
+      "displayName": "Azure Arc Firmware Analysis",
       "resourceTypes": []
     },
     {
@@ -2412,6 +2496,13 @@
       ]
     },
     {
+      "id": "/providers/Microsoft.Support/services/9025e46c-8ba1-d6c7-9895-a93a820a3e9f",
+      "displayName": "Microsoft Azure Cloud HSM",
+      "resourceTypes": [
+        "Microsoft.HardwareSecurityModules/cloudHsmClusters"
+      ]
+    },
+    {
       "id": "/providers/Microsoft.Support/services/d3f5a8bd-677e-f210-8c9a-9b0bd8a2ee8c",
       "displayName": "Microsoft Defender External Attack Surface Management (EASM)",
       "resourceTypes": []
@@ -2451,6 +2542,11 @@
     {
       "id": "/providers/Microsoft.Support/services/a0b20880-c4ad-3725-5834-9f4c8d42f589",
       "displayName": "Microsoft Identity Manager",
+      "resourceTypes": []
+    },
+    {
+      "id": "/providers/Microsoft.Support/services/b5acda84-7cbd-123d-649c-a78cdfb1ed54",
+      "displayName": "Microsoft Security Store",
       "resourceTypes": []
     },
     {
@@ -2532,6 +2628,13 @@
       ]
     },
     {
+      "id": "/providers/Microsoft.Support/services/51ae87cd-eac0-46f6-def2-a9a2311a9b1e",
+      "displayName": "Azure Storage Discovery",
+      "resourceTypes": [
+        "microsoft.storagediscovery/storagediscoveryworkspaces"
+      ]
+    },
+    {
       "id": "/providers/Microsoft.Support/services/ba5ef5c8-031a-aa1e-76b6-bd58e6f5c452",
       "displayName": "Azure Storage Mover",
       "resourceTypes": [
@@ -2596,6 +2699,11 @@
       ]
     },
     {
+      "id": "/providers/Microsoft.Support/services/9d79109e-b1d9-b70c-a699-1bdec6bb9be7",
+      "displayName": "Dell Powerscale for Microsoft Azure, an Azure Native Service",
+      "resourceTypes": []
+    },
+    {
       "id": "/providers/Microsoft.Support/services/41331489-2fbf-a39d-d107-fefba43bc4af",
       "displayName": "Disk Pools",
       "resourceTypes": [
@@ -2625,7 +2733,8 @@
       "resourceTypes": [
         "MICROSOFT.CLASSICSTORAGE/STORAGEACCOUNTS",
         "MICROSOFT.STORAGE/STORAGEACCOUNTS",
-        "MICROSOFT.STORAGESYNC/STORAGESYNCSERVICES"
+        "MICROSOFT.STORAGESYNC/STORAGESYNCSERVICES",
+        "Microsoft.FileShares/fileShares"
       ]
     },
     {
